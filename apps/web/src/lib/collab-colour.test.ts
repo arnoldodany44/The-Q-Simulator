@@ -29,7 +29,7 @@ import {
  */
 
 /** The surfaces anything meaningful in this app is drawn on. */
-const SURFACES = ['#0b0e1f', '#141833', '#1c2145'] as const
+const SURFACES = ['#0d1316', '#131b1f', '#1a252a'] as const
 
 /**
  * The hues §10 has already given a meaning: the four phase anchors, the four
@@ -143,7 +143,7 @@ describe('a presence mark is a hairline, so it is held above 3:1', () => {
     // is the ink for the same reason it is the phasor's: no light ink survives a
     // pale yellow.
     for (const hue of COLLABORATOR_HUES) {
-      const ratio = contrastRatio(parseHex('#0b0e1f'), collabAt(hue))
+      const ratio = contrastRatio(parseHex('#0d1316'), collabAt(hue))
       expect(
         ratio,
         `label ink on ${hue}° is ${ratio.toFixed(2)}:1`

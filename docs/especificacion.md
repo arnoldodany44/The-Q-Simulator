@@ -1423,38 +1423,44 @@ está en §3.4, decisión 4 de M5.3.
 
 **El color nunca es el único portador de la fase.** Una rueda de matices es justamente lo que una persona con daltonismo no puede leer, y el círculo de fase pasa un tercio de su arco en esa confusión. El orden de codificación es: primero la **dirección** del fasor (legible sin visión de color, y es lo que hace visible la cancelación de dos fasores opuestos como geometría), después el **ángulo numérico** en radianes y grados, formateado con `Intl.NumberFormat` del idioma activo, y solo entonces el **matiz**, como refuerzo. De ahí se sigue el comportamiento bajo `prefers-reduced-motion`: los fasores dejan de girar pero siguen apuntando, porque la información está en hacia dónde apuntan y la rotación era solo la animación del cambio.
 
-**Paleta de interfaz** (fría, de laboratorio criogénico, para que los colores de fase resalten):
+**Paleta de interfaz: el criostato.** Un computador cuántico superconductor es un candelabro de cobre bañado en oro colgado dentro de una lata de acero a 10 mK. La interfaz toma de ahí sus dos materiales: superficies de acero frío, y el cobre dorado como el único color que no es un dato. El dorado es para lo que se opera —la acción principal, el foco de teclado, las trazas de control sobre el lienzo— y nunca para lo que solo contiene cosas. Su saturación (≈56 %) queda muy por debajo del 85 % de la rueda de fase, de modo que se lee como material y no como una fase. Los colores de fase siguen siendo lo único saturado en pantalla.
 
 ```
---bg-deep     #0B0E1F
---bg-panel    #141833
---bg-elevated #1C2145
---wire        #5A65AA
---text        #E8EAF6
---text-muted  #8B93C4
---accent      #5AC8FA
+--bg-deep     #0D1316
+--bg-panel    #131B1F
+--bg-elevated #1A252A
+--wire        #5E737D
+--text        #E4EAEC
+--text-muted  #93A3AA
+--accent      #D6AE6B   (cobre dorado)
+--accent-ink  = --bg-deep   (texto sobre un relleno dorado: 9.03:1)
+--rule        #26333A   (borde de región, sin significado; < 3:1 a propósito)
 ```
 
-`--wire` se escribió originalmente como `#3A4170`, pero medido contra la superficie sobre la que siempre se dibuja —`--bg-panel` `#141833`— ese valor da un contraste de 1.80:1, y la WCAG 1.4.11 exige 3:1 para «las partes de los gráficos necesarias para comprender el contenido»: un hilo de qubit no es decoración, es lo que dice qué compuertas comparten un qubit y por dónde corre la línea de tiempo, y el SVG es `aria-hidden`, así que una persona con baja visión que no use lector de pantalla no tiene una segunda representación a la que recurrir. El valor que se envía conserva el mismo matiz (232°) y la misma saturación, aclarado hasta pasar la medición: 3.21:1 sobre `--bg-panel` y 3.53:1 sobre `--bg-deep`. El mismo token dibuja los bordes de las fichas de la paleta y de la barra de herramientas, que son interactivos y deben ese mismo 3:1.
+Medido (`token-contrast.test.ts` lo vuelve a derivar): el peor matiz de fase (240°) da 3.91:1 sobre `--bg-deep`, 3.64:1 sobre `--bg-panel` y 3.27:1 sobre `--bg-elevated`; `--wire` da 3.51:1 sobre el panel y 3.77:1 sobre el fondo; `--text-muted` no baja de 6.01:1 y `--accent` de 7.55:1 en ninguna superficie.
+
+`--wire` se escribió originalmente como `#3A4170` sobre la paleta azul marino anterior, y medía 1.80:1 contra su panel: la WCAG 1.4.11 exige 3:1 para «las partes de los gráficos necesarias para comprender el contenido», y un hilo de qubit no es decoración —es lo que dice qué compuertas comparten un qubit— y el SVG es `aria-hidden`. La regla que salió de esa corrección se conserva: `--wire` dibuja los hilos y los bordes de los controles, y siempre mide 3:1. Lo que cambia con el criostato es que los paneles ya no llevan ese borde: una región se distingue por su superficie y por un `--rule` que no significa nada; el borde de 3:1 queda para los controles y para el lienzo, la única región dentro de la cual se trabaja.
 
 **Tipografía**
 
-- Display: **Space Grotesk** — geométrica con letras ligeramente extrañas, técnica sin ser fría.
-- Cuerpo: **Inter**.
-- Datos y código: **IBM Plex Mono** — un guiño deliberado al linaje de IBM Quantum, y necesaria para alinear tablas de amplitudes.
+- Títulos y notación: **STIX Two Text** — la tipografía en la que se imprime la física. El proyecto STIX lo fundaron las editoriales científicas para que las revistas tuvieran una sola cara para la prosa y las matemáticas; un título en ella se lee como el título de un artículo, y las letras de una compuerta en el lienzo (`H`, `Rz`) se ven como en una figura de un paper. Trae subconjunto griego, así que π y θ en un título salen de la misma cara.
+- Interfaz y cuerpo: **IBM Plex Sans**.
+- Datos y código: **IBM Plex Mono** — la misma superfamilia que la sans (un guiño deliberado al linaje de IBM Quantum), y necesaria para alinear tablas de amplitudes.
 
-Se **auto-hospedan** con `@fontsource` (M0.7a), no con un `<link>` a Google Fonts: `pnpm dev` tiene que funcionar sin red, y una página desplegada no debe entregarle a un tercero una petición —y una dirección IP— por cada visitante. Cada familia se declara a mano contra un archivo explícito del subconjunto `latin` en lugar de importar la hoja del paquete, que declara los siete subconjuntos y haría que Vite emitiera todos como assets. Costo enviado, subconjunto latin, woff2:
+Se **auto-hospedan** con `@fontsource` (M0.7a), no con un `<link>` a Google Fonts: `pnpm dev` tiene que funcionar sin red, y una página desplegada no debe entregarle a un tercero una petición —y una dirección IP— por cada visitante. Cada familia se declara a mano contra un archivo explícito en lugar de importar la hoja del paquete, que haría que Vite emitiera todos los subconjuntos como assets. Costo enviado, woff2:
 
-| Familia                           |   Peso |
-| --------------------------------- | -----: |
-| Inter (variable, 100–900)         | 47.1 K |
-| Space Grotesk (variable, 300–700) | 21.8 K |
-| IBM Plex Mono (estático, 400)     | 14.4 K |
-| **Total** (tres archivos)         | 83.3 K |
+| Familia                                          |   Peso |
+| ------------------------------------------------ | -----: |
+| IBM Plex Sans (variable, latin)                  | 44.6 K |
+| STIX Two Text (variable, latin, redonda+itálica) | 58.1 K |
+| STIX Two Text (variable, griego; solo si se usa) | 15.0 K |
+| IBM Plex Mono (estático 400, latin)              | 14.4 K |
 
-Las versiones variables son lo que abarata esto: un archivo cubre todos los pesos, así que un encabezado semibold no cuesta nada extra. IBM Plex Mono no tiene versión variable en fontsource, de modo que un segundo peso ahí serían otros 14.5 K.
+El SVG exportado no usa STIX: un archivo que se abre en otro lado no puede depender de una cara auto-hospedada, así que conserva su pila monoespaciada.
 
-**Lo que el subconjunto latin no cubre — y ningún otro subconjunto tampoco:** la notación matemática. `√` (U+221A), `⟩` (U+27E9), `⋮` (U+22EE), `π` y `θ` aparecen en símbolos de compuerta y en la notación de kets, y están ausentes de todos los subconjuntos que Google Fonts publica para estas tres familias — IBM Plex Mono no publica subconjunto griego en absoluto. Esos caracteres vienen del fallback del sistema sin importar cómo subconjuntemos, que es precisamente por qué subconjuntear a latin no cuesta nada: `†` (U+2020, en latin-ext) es el único glifo que un subconjunto más ancho compraría, y comprarlo solo dejaría `S†` alineado mientras `√X` sigue sin estarlo. Relevante para la tabla de amplitudes: el `⟩` de `|01⟩` no será IBM Plex Mono, así que la columna monoespaciada no debe depender de su ancho.
+**Disposición del editor.** En pantallas anchas el editor es un banco de trabajo de tres columnas: lo que se puede colocar (paleta), dónde se coloca (lienzo, línea de tiempo, parámetros) y qué hace (simulación). Las dos columnas exteriores quedan fijas a la vista mientras la central se desplaza, para que cada edición tenga su respuesta en el histograma sin buscarla. Todo lo que sirve para sacar el circuito —enlace, exportación, guardado, hardware, historial— va debajo del banco de trabajo, porque nada de eso hace falta para construir uno.
+
+**Lo que ningún subconjunto cubre:** `√` (U+221A), `⟩` (U+27E9) y `⋮` (U+22EE) aparecen en símbolos de compuerta y en la notación de kets y no están en ninguna de las tres familias; `π` y `θ` sí están en STIX Two, pero no en IBM Plex Mono, que no publica subconjunto griego. Esos caracteres vienen del fallback del sistema sin importar cómo subconjuntemos, que es precisamente por qué subconjuntear a latin no cuesta nada: `†` (U+2020, en latin-ext) es el único glifo que un subconjunto más ancho compraría, y comprarlo solo dejaría `S†` alineado mientras `√X` sigue sin estarlo. Relevante para la tabla de amplitudes: el `⟩` de `|01⟩` no será IBM Plex Mono, así que la columna monoespaciada no debe depender de su ancho.
 
 **Elemento firma: los fasores.** Las barras del histograma no son barras planas de un solo color: cada una lleva un pequeño vector rotante que apunta en la dirección de su fase. Cuando mueves el slider de una compuerta Rz, las flechas giran. Cuando dos caminos interfieren destructivamente, ves dos fasores opuestos cancelarse antes de que la barra desaparezca. Esa es la única animación importante de la app, y explica en dos segundos algo que normalmente toma un capítulo.
 

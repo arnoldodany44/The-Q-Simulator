@@ -1,62 +1,54 @@
 /*
- * Interface palette from specification §10 — a cold, cryogenic-lab base so
- * that phase colours (which encode real information) are the only saturated
- * things on screen. The phase hues themselves are derived from
+ * Interface palette from specification §10 — the inside of a cryostat: cold
+ * steel surfaces, and one material colour, the gold-plated copper the
+ * dilution refrigerator's stages are made of, for the instrument's own
+ * controls. Phase colours (which encode real information) stay the only
+ * saturated things on screen. The phase hues themselves are derived from
  * `hue = phase · 180/π`; see `lib/phase-colour.ts`, which is the authority,
  * and the `--phase-*` tokens further down, which mirror it for CSS.
  */
 
 /* ------------------------------------------------------------------ *
- * Type (M0.7a)
+ * Type
  *
  * Self-hosted with @fontsource rather than a Google Fonts <link>, for two
  * reasons that are requirements and not preferences: `pnpm dev` has to work
  * with no network, and a deployed page must not hand a third-party origin a
- * request — and an IP address — for every visitor. Self-hosting also puts
- * the files under the same immutable-hash caching as the rest of the bundle.
+ * request — and an IP address — for every visitor. Each family is declared
+ * here by hand, against one explicit file, rather than by importing the
+ * package's own stylesheet, so Vite emits only the subsets a reader can use.
  *
- * Each family is declared here by hand, against one explicit file, rather
- * than by importing the package's own stylesheet. The package sheets declare
- * every subset they ship — seven for Inter — and Vite would emit all of them
- * as assets even though a reader of es/en/fr downloads exactly one. Pointing
- * at the latin file directly is what makes "subset to latin" true of the
- * deployed artefact and not only of the network tab. It also lets the family
- * be named `Inter` rather than `Inter Variable`, so the §10 token below can
- * say what §10 says.
+ * Three roles, two families:
  *
- * Shipped weight, latin subset, woff2:
+ *   STIX Two Text  — headings and notation. It is the face physics is
+ *                    printed in: the STIX project was founded by the
+ *                    scientific publishers so that journals had one face
+ *                    for prose and mathematics. A heading in it reads as
+ *                    the title of a paper, and a ket in it reads as a ket.
+ *                    It ships a greek subset, so π and θ in a heading come
+ *                    from the same face as the letters around them.
+ *   IBM Plex Sans  — the interface: labels, buttons, prose.
+ *   IBM Plex Mono  — data and code. Same superfamily as the sans, so the
+ *                    amplitude table and the label above it share metrics.
  *
- *     Inter (variable, 100–900)          47.1 KiB
- *     Space Grotesk (variable, 300–700)  21.8 KiB
- *     IBM Plex Mono (static, 400)        14.4 KiB
- *                                        ────────
- *                                        83.3 KiB in three files
+ * Shipped weight, woff2:
  *
- * The variable builds are the reason that is cheap: one file covers every
- * weight the design uses, so a medium-weight heading costs nothing extra.
- * IBM Plex Mono has no variable build on fontsource, so a second weight
- * there would be another 14.5 KiB — nothing asks for one yet, and anything
- * that sets `font-weight` above 400 on mono text will be synthesised by the
- * browser until someone adds the file deliberately.
+ *     IBM Plex Sans (variable, latin)                44.6 KiB
+ *     STIX Two Text (variable, latin, roman+italic)  58.1 KiB
+ *     STIX Two Text (variable, greek, roman)         15.0 KiB — only on use
+ *     IBM Plex Mono (static 400, latin)              14.4 KiB
  *
- * What latin does *not* cover, and neither does any other subset these three
- * families publish: the mathematical notation. `√` (U+221A), `⟩` (U+27E9),
- * `⋮` (U+22EE), `π` and `θ` appear in gate symbols and ket notation and are
- * absent from every Google Fonts subset of Inter, Space Grotesk and IBM Plex
- * Mono — Plex Mono ships no greek subset at all. Those characters therefore
- * come from the system fallback whatever we subset to, which is precisely
- * why subsetting to latin costs nothing: `†` (U+2020, in latin-ext) is the
- * only glyph a wider subset would actually buy, and buying it alone would
- * leave `S†` matching while `√X` still did not. Worth knowing before the
- * amplitude table lines `|01⟩` up in a monospace column.
+ * What none of them cover: `√` (U+221A), `⟩` (U+27E9) and `⋮` (U+22EE)
+ * come from the system fallback whatever we subset to, so a monospace
+ * column must not depend on the width of the `⟩` in `|01⟩`.
  * ------------------------------------------------------------------ */
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
     format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -65,16 +57,40 @@
 }
 
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: 'STIX Two Text';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
+  src: url('@fontsource-variable/stix-two-text/files/stix-two-text-latin-wght-normal.woff2')
     format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
     U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'STIX Two Text';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/stix-two-text/files/stix-two-text-latin-wght-italic.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'STIX Two Text';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/stix-two-text/files/stix-two-text-greek-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
 
 @font-face {
@@ -104,12 +120,12 @@
 }
 
 :root {
-  --bg-deep: #0b0e1f;
-  --bg-panel: #141833;
-  --bg-elevated: #1c2145;
+  --bg-deep: #0d1316;
+  --bg-panel: #131b1f;
+  --bg-elevated: #1a252a;
   /*
    * §10 first wrote this token as #3A4170. Measured against the surface it is
-   * always drawn on — `--bg-panel` #141833 — that is a contrast ratio of
+   * always drawn on — the navy `--bg-panel` of the time, #141833 — that is a contrast ratio of
    * 1.80:1, and WCAG 1.4.11 asks for 3:1 on "parts of graphics required to
    * understand the content". A qubit wire is not decoration: it is what says
    * which gates share a qubit and where the timeline runs, and the SVG is
@@ -118,19 +134,32 @@
    * the palette chips and the toolbar buttons, which are interactive and owe
    * the same 3:1.
    *
-   * The value below is the same hue (232°) and the same saturation, lightened
-   * until it passes: 3.21:1 on --bg-panel and 3.53:1 on --bg-deep. §10 now
-   * carries this hex and this reasoning, so the document and the code agree;
-   * the note stays here because a colour is easier to change than to
-   * re-derive.
+   * The steel palette keeps that rule: 3.51:1 on --bg-panel and 3.77:1 on
+   * --bg-deep. §10 carries this hex and this reasoning, so the document and
+   * the code agree; the note stays here because a colour is easier to change
+   * than to re-derive.
    */
-  --wire: #5a65aa;
-  --text: #e8eaf6;
-  --text-muted: #8b93c4;
-  --accent: #5ac8fa;
+  --wire: #5e737d;
+  --text: #e4eaec;
+  --text-muted: #93a3aa;
+  /*
+   * Gold-plated copper, held well under the phase circle's 85% saturation so
+   * it reads as a material and never as a datum. 8.41:1 on --bg-panel.
+   */
+  --accent: #d6ae6b;
+  /* Text set on an --accent fill: 9.03:1. */
+  --accent-ink: var(--bg-deep);
+  /*
+   * A divider that carries no meaning — the edge of a region, not of a
+   * control. Deliberately under 3:1; anything that must be seen uses --wire.
+   */
+  --rule: #26333a;
 
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-control: 0.1875rem;
+  --radius-panel: 0.375rem;
+
+  --font-display: 'STIX Two Text', 'STIX Two Math', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /*
@@ -174,8 +203,8 @@
    * --bg-elevated, under the 3:1 WCAG 2.2 SC 1.4.11 asks of a graphic you
    * need in order to understand the content. A histogram bar qualifies
    * twice: its hue carries the phase, and its edge against the panel is what
-   * carries the probability. At 66% the worst hue measures 4.02:1 on
-   * --bg-deep, 3.65:1 on --bg-panel and 3.26:1 on --bg-elevated; the best
+   * carries the probability. At 66% the worst hue measures 3.91:1 on
+   * --bg-deep, 3.64:1 on --bg-panel and 3.27:1 on --bg-elevated; the best
    * (60°) measures 16.08 / 14.60 / 13.04. This is the same correction §10
    * already made for --wire — hold the hue and the saturation, lift the
    * lightness until it measures, write down why — and
@@ -188,7 +217,7 @@
   /*
    * Ink for marks drawn *on top of* a phase colour: the phasor arrow, a
    * value printed inside its own bar. --bg-deep clears 3:1 against every
-   * hue on the circle (minimum 4.02:1, again at 240°), which no light ink
+   * hue on the circle (minimum 3.91:1, again at 240°), which no light ink
    * can claim — --text against the yellow at 60° measures 1.00:1, a phasor
    * that would simply vanish at one quarter of the phase circle.
    */
@@ -199,10 +228,10 @@
   /*
    * The unfilled remainder of a bar. It marks how long a full bar would be,
    * so a 2% probability reads as a small bar rather than as an empty row —
-   * but --bg-elevated on --bg-panel measures 1.12:1, nowhere near the 3:1 a
+   * but --bg-elevated on --bg-panel measures 1.11:1, nowhere near the 3:1 a
    * meaningful boundary owes. That is deliberate: the track is scenery, and
    * the thing that has to be visible is its outline, drawn in --chart-grid
-   * (3.21:1 on the panel). Fill for the hint, hairline for the boundary.
+   * (3.51:1 on the panel). Fill for the hint, hairline for the boundary.
    */
   --chart-track: var(--bg-elevated);
   --chart-grid: var(--wire);
@@ -263,12 +292,12 @@
    *
    * So it is separated on the axes the wheel does not use: pale and light where a
    * datum is vivid and mid-toned, the way a pencil annotation differs from printed
-   * ink. Every hue at these two values measures at least 7.18:1 on all three
+   * ink. Each of the eight hues at these two values measures at least 7.23:1 on all three
    * surfaces (worst 252.5° on --bg-elevated), which is more than twice what the
    * phase circle is held to — deliberately, because a presence mark is a
    * one-pixel outline rather than a bar tens of pixels wide, and a hairline needs
    * headroom a fill does not. It is also what lets the name label be printed *in*
-   * the colour and stay at AA (8.85:1 at worst, with --collab-ink).
+   * the colour and stay at AA (8.39:1 at worst, with --collab-ink).
    *
    * The eight hues themselves live in `lib/collab-colour.ts`, because which peer
    * gets which is computed from a peer id and only the client knows one; the
@@ -289,7 +318,7 @@
   /*
    * Named so the focus indicator is a token rather than a colour repeated
    * at every `:focus-visible`. It is deliberately the accent, which measures
-   * 9.17:1 on --bg-panel: focus is the one indicator that must never be
+   * 8.41:1 on --bg-panel: focus is the one indicator that must never be
    * subtle.
    */
   --focus-ring: var(--accent);
@@ -385,7 +414,7 @@ body {
   background-color: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.35rem 0.5rem;
   font: inherit;
 }
@@ -417,8 +446,8 @@ body {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 1rem;
 }
 
@@ -469,7 +498,7 @@ body {
 
   background: var(--bg-panel);
   border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-panel);
   overflow: hidden;
 }
 
@@ -774,7 +803,7 @@ body {
   display: inline-block;
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--accent);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--accent);
   text-decoration: none;
@@ -857,7 +886,7 @@ body {
   flex-direction: column;
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.25rem;
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
 }
@@ -871,7 +900,7 @@ body {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.35rem 0.7rem;
   font: inherit;
   font-size: 0.8125rem;
@@ -944,7 +973,7 @@ body {
   height: 2.25rem;
   padding: 0 0.5rem;
   border: 1px solid var(--accent);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   background: var(--bg-elevated);
   color: var(--text);
   font-family: var(--font-mono);
@@ -955,8 +984,8 @@ body {
 
 .gate-palette {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -995,7 +1024,7 @@ body {
   height: 2.25rem;
   padding: 0 0.4rem;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   background: var(--bg-elevated);
   color: var(--text);
   font-family: var(--font-mono);
@@ -1189,7 +1218,7 @@ body {
  * Always drawn, never on hover: a caret with no name is a coloured rectangle, and
  * eight hues cannot distinguish sixteen peers — the name is the encoding and the
  * colour is the reinforcement (§10's ordering). Printed in --collab-ink on the
- * peer's colour, which measures 8.85:1 at worst.
+ * peer's colour, which measures 8.39:1 at worst.
  */
 .presence-mark__name {
   position: absolute;
@@ -1439,8 +1468,8 @@ body {
 .comments-panel {
   margin-top: 1.5rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -1483,7 +1512,7 @@ body {
   margin: 0.75rem 0 0;
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
 }
 
 .comments-filter legend {
@@ -1512,7 +1541,7 @@ body {
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
   border-left-width: 3px;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.55rem 0.7rem;
 }
 
@@ -1571,12 +1600,12 @@ body {
 .comment__actions button,
 .comment-form button {
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-caption);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   /* 0.5rem of padding on a 1rem line box clears the 24px target of SC 2.5.8. */
   padding: 0.5rem 0.9rem;
   cursor: pointer;
@@ -1698,8 +1727,8 @@ body {
 
 .parameter-editor {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -1744,7 +1773,7 @@ body {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.25rem 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -1777,8 +1806,8 @@ body {
  */
 .timeline {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -1825,7 +1854,7 @@ body {
   background-color: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.25rem 0.6rem;
   font: inherit;
   font-size: var(--text-caption);
@@ -1876,14 +1905,14 @@ body {
 .shortcuts {
   margin-top: 1rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.5rem 0.75rem;
 }
 
 .shortcuts__summary {
   cursor: pointer;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.875rem;
 }
 
@@ -1984,8 +2013,8 @@ body {
 
 .simulation-panel {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -2371,7 +2400,7 @@ body {
 
 /*
  * `--bg-deep` behind the needle: §10 measured every hue on the circle at
- * 4.02:1 or better against it, which no lighter backing can claim. An arrow
+ * 3.91:1 or better against it, which no lighter backing can claim. An arrow
  * that disappeared at one quarter of the phase circle would take the primary
  * encoding of phase with it.
  */
@@ -2638,7 +2667,7 @@ body {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.25rem 0.6rem;
   font: inherit;
   font-size: var(--text-caption);
@@ -3494,8 +3523,8 @@ td.histogram__delta--loss {
 .custom-gates,
 .export-panel {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -3540,7 +3569,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
   cursor: pointer;
@@ -3583,8 +3612,8 @@ td.histogram__delta--loss {
  */
 .import-panel {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -3623,7 +3652,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   line-height: 1.4;
@@ -3638,7 +3667,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
   cursor: pointer;
@@ -3690,7 +3719,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
 }
@@ -3709,7 +3738,7 @@ td.histogram__delta--loss {
   padding: 0.5rem;
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
 }
 
 .custom-gates__name {
@@ -3744,7 +3773,7 @@ td.histogram__delta--loss {
   background: var(--bg-panel);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
   cursor: pointer;
@@ -3770,7 +3799,7 @@ td.histogram__delta--loss {
   padding: 0.5rem;
   background: var(--bg-elevated);
   border: 1px solid var(--accent);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font-size: var(--text-caption);
   color: var(--text);
 }
@@ -3806,7 +3835,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
@@ -3867,7 +3896,7 @@ td.histogram__delta--loss {
   background: var(--bg-deep);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   text-overflow: ellipsis;
@@ -3879,7 +3908,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
   cursor: pointer;
@@ -4035,7 +4064,7 @@ td.histogram__delta--loss {
  * The quiet twin of `.page__cta`: the same size and the same 24px-plus target,
  * in the wire colour instead of the accent. Two identical buttons would make
  * the reader choose between them; this one is plainly the second option and
- * still measures 3.21:1 on the page background for its border.
+ * still measures 3.51:1 on the page background for its border.
  */
 .page__cta--quiet {
   border-color: var(--wire);
@@ -4062,8 +4091,8 @@ td.histogram__delta--loss {
 
 .landing__note-item {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem 0.9rem;
 }
 
@@ -4085,8 +4114,8 @@ td.histogram__delta--loss {
 .demo {
   margin: 2rem 0;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 1rem;
 }
 
@@ -4128,7 +4157,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
   cursor: pointer;
@@ -4136,7 +4165,7 @@ td.histogram__delta--loss {
 
 .demo__play {
   min-width: 5.5rem;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
 }
 
 .demo__play:hover,
@@ -4255,7 +4284,7 @@ td.histogram__delta--loss {
 .demo__reading {
   background: var(--bg-elevated);
   border: 1px solid var(--chart-grid);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.4rem 0.6rem;
 }
 
@@ -4389,7 +4418,7 @@ td.histogram__delta--loss {
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   /* 0.45rem of padding on a 0.875rem line leaves the target over 24px tall,
      which is what WCAG 2.2 SC 2.5.8 asks of anything a pointer must hit. */
   padding: 0.45rem 0.7rem;
@@ -4426,7 +4455,7 @@ td.histogram__delta--loss {
   padding: 0.75rem;
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-panel);
 }
 
 .account-menu__identity {
@@ -4500,8 +4529,7 @@ td.histogram__delta--loss {
 .auth-form button[type='submit'] {
   justify-self: start;
   font: inherit;
-  font-family: var(--font-display);
-  background: transparent;
+  font-family: var(--font-body);
   cursor: pointer;
 }
 
@@ -4587,7 +4615,7 @@ td.histogram__delta--loss {
   color: var(--text);
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.55rem 0.7rem;
 }
 
@@ -4667,12 +4695,12 @@ td.histogram__delta--loss {
 .provider-signin__button {
   width: 100%;
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.55rem 0.9rem;
   cursor: pointer;
   /*
@@ -4707,8 +4735,8 @@ td.histogram__delta--loss {
 
 .circuit-card {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.9rem 1rem;
 }
 
@@ -4772,11 +4800,11 @@ td.histogram__delta--loss {
 
 .pager button {
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   /* 0.5rem of padding on a 1rem line box clears the 24px target of SC 2.5.8. */
   padding: 0.5rem 0.9rem;
   cursor: pointer;
@@ -4825,11 +4853,11 @@ td.histogram__delta--loss {
 .save-panel__toggle {
   margin-top: 0.6rem;
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.9rem;
   cursor: pointer;
 }
@@ -4870,7 +4898,7 @@ td.histogram__delta--loss {
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.7rem;
   cursor: pointer;
 }
@@ -4897,11 +4925,11 @@ td.histogram__delta--loss {
 .save-form button[type='submit'] {
   justify-self: start;
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.9rem;
   cursor: pointer;
 }
@@ -4923,7 +4951,7 @@ td.histogram__delta--loss {
   margin: 0;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
 }
 
 .save-form__option {
@@ -4967,7 +4995,7 @@ td.histogram__delta--loss {
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   /* 0.5rem of padding on a 1rem line box clears the 24px target of SC 2.5.8. */
   padding: 0.5rem 0.9rem;
   cursor: pointer;
@@ -4996,7 +5024,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
   border-left-width: 3px;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.55rem 0.7rem;
 }
 
@@ -5056,11 +5084,11 @@ td.histogram__delta--loss {
   padding: 0.35rem 0.7rem;
   font: inherit;
   font-size: var(--text-caption);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
@@ -5080,11 +5108,11 @@ td.histogram__delta--loss {
 .history-compare button[type='submit'] {
   justify-self: start;
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.9rem;
   cursor: pointer;
 }
@@ -5112,7 +5140,7 @@ td.histogram__delta--loss {
   background: var(--bg-panel);
   border: 1px solid var(--accent);
   border-left-width: 5px;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-panel);
   padding: 0.85rem 1rem;
 }
 
@@ -5158,19 +5186,19 @@ td.histogram__delta--loss {
   display: grid;
   gap: 0.6rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.85rem 1rem;
 }
 
 .version-preview__restore button[type='submit'] {
   justify-self: start;
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--accent);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.9rem;
   cursor: pointer;
 }
@@ -5197,8 +5225,8 @@ td.histogram__delta--loss {
 
 .circuit-diff {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.85rem 1rem;
   /*
    * The declaration that makes `.circuit-diff__viewport` below work at all.
@@ -5442,11 +5470,11 @@ td.histogram__delta--loss {
 .gallery-search__row button,
 .gallery-facet button {
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   /* 0.5rem of padding on a 1rem line box clears the 24px target of SC 2.5.8. */
   padding: 0.5rem 0.9rem;
   cursor: pointer;
@@ -5459,8 +5487,8 @@ td.histogram__delta--loss {
 }
 
 .gallery-sort {
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.5rem 0.9rem 0.7rem;
   margin: 0;
 }
@@ -5514,8 +5542,8 @@ td.histogram__delta--loss {
   gap: 0.75rem 1rem;
   align-items: start;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.9rem 1rem;
 }
 
@@ -5538,7 +5566,7 @@ td.histogram__delta--loss {
   height: auto;
   background: var(--bg-deep);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.25rem;
 }
 
@@ -5720,12 +5748,12 @@ td.histogram__delta--loss {
 
 .fork-button {
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   color: var(--text);
   background: transparent;
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.45rem 0.8rem;
   cursor: pointer;
 }
@@ -5869,8 +5897,8 @@ td.histogram__delta--loss {
 
 .collection-card {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.9rem 1rem;
 }
 
@@ -5938,8 +5966,8 @@ td.histogram__delta--loss {
   margin: 1rem 0;
   padding: 1rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
 }
 
 .collection-page__byline {
@@ -5974,8 +6002,8 @@ td.histogram__delta--loss {
   margin-top: 1.75rem;
   padding: 1rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
 }
 
 .settings-section h3 {
@@ -6103,8 +6131,8 @@ td.histogram__delta--loss {
    */
   top: 1rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 1rem 1.25rem;
   min-width: 0;
 }
@@ -6180,8 +6208,8 @@ td.histogram__delta--loss {
 
 .lesson-step__task {
   background: var(--bg-elevated);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.9rem;
   margin-bottom: 1rem;
 }
@@ -6222,7 +6250,7 @@ td.histogram__delta--loss {
 .lesson-step__hint summary {
   cursor: pointer;
   color: var(--accent);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
 }
 
 .lesson-step__nav {
@@ -6238,9 +6266,9 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-caption);
   cursor: pointer;
 }
@@ -6282,8 +6310,8 @@ td.histogram__delta--loss {
 
 .lesson-card {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 1rem 1.25rem;
 }
 
@@ -6375,8 +6403,8 @@ td.histogram__delta--loss {
   position: sticky;
   top: 1rem;
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 1rem 1.25rem;
   min-width: 0;
 }
@@ -6482,7 +6510,7 @@ td.histogram__delta--loss {
 }
 
 .challenge-player__submit {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--accent);
@@ -6529,7 +6557,7 @@ td.histogram__delta--loss {
   margin-top: 1rem;
   border: 1px solid var(--wire);
   border-left-width: 4px;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-panel);
   background: var(--bg-elevated);
   padding: 0.8rem 0.9rem;
 }
@@ -6680,8 +6708,8 @@ td.histogram__delta--loss {
 
 .challenge-card {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 1rem 1.25rem;
 }
 
@@ -6869,8 +6897,8 @@ td.histogram__delta--loss {
 
 .embed-snippet {
   background: var(--bg-panel);
-  border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
   padding: 0.75rem;
 }
 
@@ -6904,7 +6932,7 @@ td.histogram__delta--loss {
   background: var(--bg-deep);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   line-height: 1.5;
@@ -6926,7 +6954,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--text-caption);
   cursor: pointer;
@@ -7286,7 +7314,7 @@ td.histogram__delta--loss {
 .modal__panel {
   background: var(--bg-panel);
   border: 1px solid var(--wire);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-panel);
   padding: 1rem;
   max-height: 90vh;
   overflow-y: auto;
@@ -7310,7 +7338,7 @@ td.histogram__delta--loss {
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.3rem 0.7rem;
   font: inherit;
   font-size: 0.8125rem;
@@ -7421,7 +7449,7 @@ td.histogram__delta--loss {
   gap: 0.5rem;
   background: var(--bg-elevated);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.625rem;
 }
 
@@ -7480,7 +7508,7 @@ td.histogram__delta--loss {
   background: var(--bg-deep);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.45rem 0.6rem;
   font: inherit;
   font-size: var(--text-body);
@@ -7558,7 +7586,7 @@ textarea {
   background: var(--bg-deep);
   color: var(--text);
   border: 1px solid var(--wire);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   padding: 0.45rem 0.6rem;
   /* `font: inherit` before the size, or the shorthand discards it. */
   font: inherit;
@@ -7602,7 +7630,7 @@ textarea:disabled {
 select {
   appearance: none;
   padding-right: 2rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%238b93c4' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2393a3aa' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
 }
@@ -7690,4 +7718,385 @@ legend {
 
 .submit-hardware__run-status {
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+ * The cryostat: identity and layout (§10)
+ *
+ * The rules above describe each component; the rules here decide how the
+ * components sit together and what the instrument as a whole looks like. They
+ * come last on purpose, so a single-class selector here wins over the same
+ * selector above without either needing more specificity than it has.
+ *
+ * Three decisions run through all of it:
+ *
+ * 1. Gold-plated copper is for what you operate. A primary action is a filled
+ *    gold control, a control link on the canvas is a gold trace, focus is a
+ *    gold ring. Nothing that merely contains things is gold.
+ * 2. Regions are told apart by surface, not by outline. A panel is a step of
+ *    --bg-panel on --bg-deep with a --rule edge that carries no meaning; the
+ *    --wire border (3:1) is kept for controls and for the canvas, the one
+ *    region a reader works inside.
+ * 3. Headings are set the way physics is printed, in STIX Two; everything a
+ *    reader operates is set in Plex.
+ * ========================================================================== */
+
+body {
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- the page and its header ---- */
+
+.page {
+  padding: 1.75rem 1.5rem 4rem;
+}
+
+.page--wide {
+  max-width: 96rem;
+}
+
+.page__header {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.page__header h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.page__header h1 a:hover {
+  color: var(--accent);
+}
+
+.section-heading {
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  margin: 2.25rem 0 0.5rem;
+}
+
+.tagline {
+  color: var(--text);
+}
+
+/* ---- actions ---- */
+
+/*
+ * The primary action is filled: on a dark instrument an outlined button is
+ * the same weight as a text field, and the one thing on a screen that moves
+ * the reader forward should not have to be found. --accent-ink on --accent
+ * measures 9.03:1.
+ */
+.page__cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+}
+
+.page__cta:hover:not(:disabled):not([aria-disabled='true']) {
+  background: color-mix(in srgb, var(--accent) 82%, white);
+}
+
+.page__cta:disabled,
+.page__cta[aria-disabled='true'] {
+  background: transparent;
+}
+
+/*
+ * Written with the same `:not()` pair as the primary hover above: a plain
+ * `:hover` here is less specific than that rule and would paint a quiet
+ * button gold on hover.
+ */
+.page__cta--quiet {
+  background: transparent;
+  border-color: var(--wire);
+  color: var(--text);
+}
+
+.page__cta--quiet:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.page__cta--danger {
+  background: transparent;
+}
+
+.page__cta--danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background: hsl(0 85% 66% / 0.12);
+}
+
+/* ---- panel headings ---- */
+
+/*
+ * One voice for every panel's title. They were 13 px and muted, which made a
+ * screen of panels read as a screen of footnotes; a title is what a reader
+ * scans for, so it is the text colour, at a size that can be scanned.
+ */
+.parameter-editor__heading,
+.timeline__heading,
+.simulation-panel__heading,
+.comments-panel__heading,
+.preset-picker__heading,
+.share-link__heading,
+.save-panel__heading,
+.history-panel__heading,
+.custom-gates__heading,
+.export-panel__heading,
+.hardware-form__heading,
+.embed-snippet__heading,
+.submit-hardware__heading {
+  margin-top: 0;
+}
+
+.parameter-editor__heading,
+.timeline__heading,
+.simulation-panel__heading,
+.comments-panel__heading,
+.preset-picker__heading,
+.share-link__heading,
+.save-panel__heading,
+.history-panel__heading,
+.custom-gates__heading,
+.export-panel__heading,
+.hardware-form__heading,
+.embed-snippet__heading,
+.submit-hardware__heading {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+/* ---- the gate palette and the canvas: set like a printed circuit ---- */
+
+/*
+ * Group names in the palette were tracked-out capitals; they are names, so
+ * they are set as names.
+ */
+.gate-palette__heading {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+/*
+ * Gate letters in STIX, on the chip and on the canvas, so the palette and the
+ * diagram it builds are one typeface — the one the gate would be printed in.
+ * The exported SVG keeps its own monospace stack (`export/diagram.tsx`): a
+ * file opened elsewhere cannot rely on a self-hosted face.
+ */
+.gate-palette__chip {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+}
+
+.qsim-box__label {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.circuit-editor__drag-chip {
+  font-family: var(--font-display);
+}
+
+/* ---- the editor as a workbench ---- */
+
+.editor__examples {
+  margin: 1rem 0;
+}
+
+.editor__examples .preset-picker {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/*
+ * The results column. Below everything on a narrow editor and in the lesson
+ * and challenge players, which have a reading column of their own to share
+ * the width with.
+ */
+.circuit-editor__results {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/*
+ * Three columns on the editor's own page: what you can place, where you place
+ * it, and what it does. The outer two stay in view as the middle one scrolls
+ * — the palette so a gate is always one press away, the results so the
+ * histogram answers every edit without the reader looking for it.
+ *
+ * A media query rather than a container query on `.circuit-editor`: size
+ * containment makes an element the containing block of its fixed-position
+ * descendants, and the drag overlay is one.
+ */
+@media (min-width: 75rem) {
+  .page--workbench .circuit-editor__layout {
+    grid-template-columns: 12.5rem minmax(0, 1fr) minmax(25rem, 31rem);
+    gap: 1.25rem;
+  }
+
+  .page--workbench .circuit-editor__results {
+    grid-column: auto;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--wire) transparent;
+  }
+
+  .page--workbench .gate-palette {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+/*
+ * The amplitude table's six columns need about 36rem before they stop
+ * scrolling sideways; give them that once the canvas can spare it.
+ */
+@media (min-width: 88rem) {
+  .page--workbench .circuit-editor__layout {
+    grid-template-columns: 12rem minmax(0, 1fr) 36rem;
+  }
+}
+
+/*
+ * The hardware form had no shell of its own and sat bare between two panels;
+ * it gets the same one they have.
+ */
+.submit-hardware {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  padding: 0.75rem;
+}
+
+.submit-hardware__note {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* Getting the circuit out: a section of its own under the workbench. */
+.page--workbench .document-bar {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---- the landing page ---- */
+
+.landing {
+  max-width: 76rem;
+}
+
+.landing__hero .tagline {
+  margin: 2.5rem 0 1.25rem;
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.landing__hero .landing__lead {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.landing__hero .landing__note {
+  max-width: 30rem;
+}
+
+/*
+ * Beside the demonstration, not above it, once there is room: the claim
+ * ("a laboratory in your browser") and the evidence (a circuit running in
+ * this tab) are read together.
+ */
+@media (min-width: 64rem) {
+  .landing {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .landing > * {
+    grid-column: 1 / -1;
+  }
+
+  .landing > .landing__hero {
+    grid-column: 1;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .landing > .demo {
+    grid-column: 2;
+    margin-top: 2.5rem;
+  }
+}
+
+.demo {
+  padding: 1.5rem;
+}
+
+.demo__heading {
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.landing__notes {
+  margin-top: 2rem;
+}
+
+.landing__note-list {
+  gap: 2.5rem;
+}
+
+.landing__note-item {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.landing__note-item dt {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.landing__note-item dd {
+  margin-top: 0.5rem;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.landing__closing {
+  margin-top: 3rem;
 }

@@ -74,11 +74,13 @@ export function LandingRoute() {
         </div>
       </header>
 
-      <p className="tagline">{t('landing:tagline')}</p>
-      <p className="landing__lead">{t('landing:lead')}</p>
+      <div className="landing__hero">
+        <p className="tagline">{t('landing:tagline')}</p>
+        <p className="landing__lead">{t('landing:lead')}</p>
 
-      <Actions />
-      <p className="landing__note">{t('landing:cta.note')}</p>
+        <Actions />
+        <p className="landing__note">{t('landing:cta.note')}</p>
+      </div>
 
       <LiveDemo />
 
