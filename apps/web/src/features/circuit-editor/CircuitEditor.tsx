@@ -442,12 +442,17 @@ export function CircuitEditor({
               <CustomGatePanel store={store} qubit={grid.cursor.qubit} />
             )}
 
-            {/*
-             * Last in the work column because it is the only output there:
-             * palette and canvas are what the user acts on, this is what the
-             * circuit answers back. M0.7 replaces it in place with the
-             * histogram, the amplitude table and the phasors.
-             */}
+          </div>
+
+          {/*
+           * A column of its own, after the work column: palette and canvas are
+           * what the user acts on, this is what the circuit answers back. On a
+           * wide editor it sits beside the canvas and stays in view while the
+           * work column scrolls, so a gate placed is a bar moved without
+           * looking away; on a narrow one it falls below, in the same reading
+           * order.
+           */}
+          <div className="circuit-editor__results">
             <SimulationPanel
               circuit={circuit}
               throughColumn={timeline.position}

@@ -18,8 +18,8 @@
   "dependencies": {
     "@dnd-kit/core": "catalog:",
     "@dnd-kit/utilities": "catalog:",
-    "@fontsource-variable/inter": "catalog:",
-    "@fontsource-variable/space-grotesk": "catalog:",
+    "@fontsource-variable/ibm-plex-sans": "catalog:",
+    "@fontsource-variable/stix-two-text": "catalog:",
     "@fontsource/ibm-plex-mono": "catalog:",
     "@qsim/collab": "workspace:*",
     "@qsim/contract": "workspace:*",
