@@ -46,7 +46,7 @@
  * ── Measured, not asserted ────────────────────────────────────────────────
  *
  * Every hue at 55%/78% clears **7:1** on all three surfaces (worst: 252.5° on
- * `--bg-elevated`, 7.23:1). That is deliberately far above the 3:1 the phase
+ * `--bg-elevated`, 7.76:1). That is deliberately far above the 3:1 the phase
  * circle is held to, and it is not gold-plating: a phase colour fills a
  * histogram bar tens of pixels wide, while a presence mark is a one-pixel
  * outline, and a hairline needs the headroom a fill does not. It also means the

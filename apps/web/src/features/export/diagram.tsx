@@ -107,11 +107,11 @@ const MAX_LABEL_LENGTH = 16
  * as literals because this file has no `:root` to resolve a variable against.
  */
 const PALETTE = {
-  background: '#131b1f',
-  elevated: '#1a252a',
-  wire: '#5e737d',
-  text: '#e4eaec',
-  muted: '#93a3aa',
+  background: '#191322',
+  elevated: '#211a2d',
+  wire: '#7a6c9c',
+  text: '#ede9f4',
+  muted: '#a89ebf',
   accent: '#d6ae6b',
 } as const
 
