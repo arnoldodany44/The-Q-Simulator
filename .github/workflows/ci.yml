@@ -142,8 +142,18 @@ jobs:
         working-directory: packages/qsim-wasm/crate
         run: cargo test
 
+      # Pinned, not `latest`. Left to resolve `latest` on every run, the
+      # action has installed v0.9.1 (2020) on some runs and v0.15.1 on others,
+      # with no warning either way. v0.9.1 downloads a wasm-opt too old to
+      # parse what Rust 1.84 emits, so the build dies on "Fatal: error in
+      # parsing input" — which is how this job went red on main after #1 and
+      # on #3, while #2, minutes apart, got v0.15.1 and passed. A pinned
+      # version also makes a toolchain bump a reviewed change, like the Rust
+      # one in packages/qsim-wasm/crate/rust-toolchain.toml.
       - name: Install wasm-pack
         uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'v0.15.1'
 
       - run: pnpm install --frozen-lockfile
 
