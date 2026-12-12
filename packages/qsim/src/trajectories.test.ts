@@ -217,6 +217,30 @@ describe('preparing a channel', () => {
     }
   })
 
+  it('keeps the damping channels off the fast path however small γ is', () => {
+    // The fast path applies K/√c and never renormalises against the state, so
+    // it is only exact where K†K = c·I exactly. Under an absolute 1e-10 bound
+    // the damping channels below γ = 1e-10 qualified — diag(1, 1 − γ) and
+    // diag(0, γ) are both within 1e-10 of a multiple of I — and every
+    // application shrank the state by ≈ γ·|a₁|²/2, unrepaired. Found by the
+    // normalisation property below at γ = 1.95e-11 (fast-check seed
+    // −144315713); pinned here at fixed values so it cannot hide behind a
+    // lucky draw.
+    for (const gamma of [1e-6, 1e-10, 1.950334338474136e-11, 1e-13]) {
+      for (const kind of ['amplitudeDamping', 'phaseDamping'] as const) {
+        const prepared = prepareChannel(channelFor(kind, gamma))
+        expect(prepared.fixedWeights, `${kind} at ${gamma}`).toBeUndefined()
+
+        const state = randomState(3, 1715)
+        const rng = createRng(1715)
+        for (let step = 0; step < 64; step++) {
+          sampleKraus(state, prepared, step % 3, rng)
+        }
+        expect(norm(state), `${kind} at ${gamma}`).toBeCloseTo(1, 14)
+      }
+    }
+  })
+
   it('reads the fixed weights off the coefficients', () => {
     // Depolarising at p: {√(1−3p/4)·I, √(p/4)·X, √(p/4)·Y, √(p/4)·Z}, so the
     // branch probabilities are 1−3p/4 and three copies of p/4. Getting this

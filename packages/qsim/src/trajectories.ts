@@ -161,6 +161,12 @@ import type { Statevector } from './statevector.js'
 const DEFAULT_TOLERANCE = 1e-10
 
 /**
+ * How far K†K may be from c·I, in units of rounding of c, and still take the
+ * fixed-weight path. See `scalarWeight` for why this is not D6's tolerance.
+ */
+const SCALAR_ULPS = 4
+
+/**
  * A channel with everything that does not depend on the state worked out
  * once: the flattened operators, the branch weights when they are fixed, and
  * which operators are the identity in disguise.
@@ -458,11 +464,27 @@ function accumulateWeights(
  *     (K†K)₀₁ = conj(K₀₀)·K₀₁ + conj(K₁₀)·K₁₁
  *
  * so the condition is "the two diagonal entries agree and the off-diagonal
- * vanishes", to D6's tolerance. The tolerance is right here and the exact
- * comparison used for the identity test is right there: this one only decides
- * whether a pass over the state can be skipped, and skipping it is worth an
- * error of 1e-10 in a weight; that one decides whether arithmetic is skipped
- * on the state itself.
+ * vanishes" — to rounding, and NOT to D6's 1e-10.
+ *
+ * The fast path does more than skip a pass over the state: it applies K/√c
+ * and never renormalises against ψ, which is exact only when K†K really is
+ * c·I. Any deviation δ is a norm error of order δ, introduced on every
+ * application and never repaired. Under D6's absolute 1e-10 an amplitude- or
+ * phase-damping channel with γ below 1e-10 passed — K₀†K₀ = diag(1, 1 − γ)
+ * and K₁†K₁ = diag(0, γ) both look like multiples of I — so the channel took
+ * this path, drew K₀ every time with a fixed weight of 1, and shrank the
+ * state by ≈ γ·|a₁|²/2 per gate: 5e-11 after eight applications at
+ * γ = 1.95e-11, which is the CI failure of 2026-12-12 (fast-check seed
+ * −144315713). The header above says damping takes the general path; this
+ * bound is what makes that true for every γ > 0.
+ *
+ * A genuine unitary mixture computes both diagonals from the same magnitudes
+ * (√p·X, √p·Y, √p·Z, c·I), so they agree exactly or to an ulp. The bound is a
+ * few ulps of the larger diagonal, relative because the weights are: a
+ * √(p/4)·X branch at p = 1e-6 has entries of 5e-4, and an absolute bound
+ * sized for the c ≈ 1 branch would be meaningless against it. A channel that
+ * misses the fast path by rounding only loses speed; one that takes it by
+ * mistake loses probability.
  */
 function scalarWeight(operator: Matrix2): number | undefined {
   const m00r = operator[0]
@@ -479,9 +501,10 @@ function scalarWeight(operator: Matrix2): number | undefined {
   const crossR = m00r * m01r + m00i * m01i + (m10r * m11r + m10i * m11i)
   const crossI = m00r * m01i - m00i * m01r + (m10r * m11i - m10i * m11r)
 
-  if (Math.abs(first - second) > DEFAULT_TOLERANCE) return undefined
-  if (Math.abs(crossR) > DEFAULT_TOLERANCE) return undefined
-  if (Math.abs(crossI) > DEFAULT_TOLERANCE) return undefined
+  const bound = SCALAR_ULPS * Number.EPSILON * Math.max(first, second)
+  if (Math.abs(first - second) > bound) return undefined
+  if (Math.abs(crossR) > bound) return undefined
+  if (Math.abs(crossI) > bound) return undefined
   return first
 }
 
