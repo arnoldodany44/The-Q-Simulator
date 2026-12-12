@@ -150,11 +150,20 @@ describe('phase colours clear 3:1 on every surface, at every phase', () => {
     // The regression this milestone fixed, kept as a test so the correction
     // cannot be undone by someone restoring the specification's literal
     // number without re-measuring.
-    const at62 = contrastRatio(
-      hslToRgb(240, PHASE_SATURATION_PERCENT, 62),
-      colour('bg-panel')
+    //
+    // Measured on the worst of the three surfaces, not on --bg-panel alone:
+    // on the violet palette 62% clears the panel (3.11:1) but still fails
+    // --bg-elevated (2.88:1), and a phase colour has to read on every surface
+    // it is drawn on. Restoring 62% must fail *somewhere*, which is the claim.
+    const worstAt62 = Math.min(
+      ...SURFACES.map((surface) =>
+        contrastRatio(
+          hslToRgb(240, PHASE_SATURATION_PERCENT, 62),
+          colour(surface)
+        )
+      )
     )
-    expect(at62).toBeLessThan(NON_TEXT_CONTRAST_MINIMUM)
+    expect(worstAt62).toBeLessThan(NON_TEXT_CONTRAST_MINIMUM)
   })
 })
 

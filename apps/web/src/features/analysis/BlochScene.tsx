@@ -472,10 +472,10 @@ function buildScene(grid: SphereGrid): SceneObjects {
   const hub = new SphereGeometry(0.075, 12, 8)
 
   const wireMaterial = new LineBasicMaterial({
-    color: tokenColour('--wire', '#5e737d'),
+    color: tokenColour('--wire', '#7a6c9c'),
   })
   const axisMaterial = new LineBasicMaterial({
-    color: tokenColour('--text-muted', '#93a3aa'),
+    color: tokenColour('--text-muted', '#a89ebf'),
   })
   const accent = tokenColour('--accent', '#d6ae6b')
   const hubMaterial = new MeshBasicMaterial({ color: accent })

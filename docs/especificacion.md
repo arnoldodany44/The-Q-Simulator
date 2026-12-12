@@ -1423,21 +1423,21 @@ está en §3.4, decisión 4 de M5.3.
 
 **El color nunca es el único portador de la fase.** Una rueda de matices es justamente lo que una persona con daltonismo no puede leer, y el círculo de fase pasa un tercio de su arco en esa confusión. El orden de codificación es: primero la **dirección** del fasor (legible sin visión de color, y es lo que hace visible la cancelación de dos fasores opuestos como geometría), después el **ángulo numérico** en radianes y grados, formateado con `Intl.NumberFormat` del idioma activo, y solo entonces el **matiz**, como refuerzo. De ahí se sigue el comportamiento bajo `prefers-reduced-motion`: los fasores dejan de girar pero siguen apuntando, porque la información está en hacia dónde apuntan y la rotación era solo la animación del cambio.
 
-**Paleta de interfaz: el criostato.** Un computador cuántico superconductor es un candelabro de cobre bañado en oro colgado dentro de una lata de acero a 10 mK. La interfaz toma de ahí sus dos materiales: superficies de acero frío, y el cobre dorado como el único color que no es un dato. El dorado es para lo que se opera —la acción principal, el foco de teclado, las trazas de control sobre el lienzo— y nunca para lo que solo contiene cosas. Su saturación (≈56 %) queda muy por debajo del 85 % de la rueda de fase, de modo que se lee como material y no como una fase. Los colores de fase siguen siendo lo único saturado en pantalla.
+**Paleta de interfaz: el criostato.** Un computador cuántico superconductor es un candelabro de cobre bañado en oro colgado dentro de una lata de acero a 10 mK. La interfaz toma de ahí sus dos materiales: superficies casi negras con un tinte violeta, y el cobre dorado como el único color que no es un dato. El dorado es para lo que se opera —la acción principal, el foco de teclado, las trazas de control sobre el lienzo— y nunca para lo que solo contiene cosas. Su saturación (≈56 %) queda muy por debajo del 85 % de la rueda de fase, de modo que se lee como material y no como una fase. Los colores de fase siguen siendo lo único saturado en pantalla.
 
 ```
---bg-deep     #0D1316
---bg-panel    #131B1F
---bg-elevated #1A252A
---wire        #5E737D
---text        #E4EAEC
---text-muted  #93A3AA
+--bg-deep     #120E1A
+--bg-panel    #191322
+--bg-elevated #211A2D
+--wire        #7A6C9C
+--text        #EDE9F4
+--text-muted  #A89EBF
 --accent      #D6AE6B   (cobre dorado)
---accent-ink  = --bg-deep   (texto sobre un relleno dorado: 9.03:1)
---rule        #26333A   (borde de región, sin significado; < 3:1 a propósito)
+--accent-ink  = --bg-deep   (texto sobre un relleno dorado: 9.18:1)
+--rule        #2E2440   (borde de región, sin significado; < 3:1 a propósito)
 ```
 
-Medido (`token-contrast.test.ts` lo vuelve a derivar): el peor matiz de fase (240°) da 3.91:1 sobre `--bg-deep`, 3.64:1 sobre `--bg-panel` y 3.27:1 sobre `--bg-elevated`; `--wire` da 3.51:1 sobre el panel y 3.77:1 sobre el fondo; `--text-muted` no baja de 6.01:1 y `--accent` de 7.55:1 en ninguna superficie.
+Medido (`token-contrast.test.ts` lo vuelve a derivar): el peor matiz de fase (240°) da 3.98:1 sobre `--bg-deep`, 3.79:1 sobre `--bg-panel` y 3.51:1 sobre `--bg-elevated`; `--wire` da 3.85:1 sobre el panel y 4.04:1 sobre el fondo; `--text-muted` no baja de 6.64:1 y `--accent` de 8.10:1 en ninguna superficie. El violeta de las superficies es apenas un tinte: más saturado acercaría el fondo a los matices violetas de la rueda de fase.
 
 `--wire` se escribió originalmente como `#3A4170` sobre la paleta azul marino anterior, y medía 1.80:1 contra su panel: la WCAG 1.4.11 exige 3:1 para «las partes de los gráficos necesarias para comprender el contenido», y un hilo de qubit no es decoración —es lo que dice qué compuertas comparten un qubit— y el SVG es `aria-hidden`. La regla que salió de esa corrección se conserva: `--wire` dibuja los hilos y los bordes de los controles, y siempre mide 3:1. Lo que cambia con el criostato es que los paneles ya no llevan ese borde: una región se distingue por su superficie y por un `--rule` que no significa nada; el borde de 3:1 queda para los controles y para el lienzo, la única región dentro de la cual se trabaja.
 

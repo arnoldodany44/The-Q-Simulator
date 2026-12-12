@@ -1,6 +1,6 @@
 /*
- * Interface palette from specification §10 — the inside of a cryostat: cold
- * steel surfaces, and one material colour, the gold-plated copper the
+ * Interface palette from specification §10 — the inside of a cryostat, lit
+ * violet: near-black surfaces with a purple cast, and one material colour, the gold-plated copper the
  * dilution refrigerator's stages are made of, for the instrument's own
  * controls. Phase colours (which encode real information) stay the only
  * saturated things on screen. The phase hues themselves are derived from
@@ -120,9 +120,9 @@
 }
 
 :root {
-  --bg-deep: #0d1316;
-  --bg-panel: #131b1f;
-  --bg-elevated: #1a252a;
+  --bg-deep: #120e1a;
+  --bg-panel: #191322;
+  --bg-elevated: #211a2d;
   /*
    * §10 first wrote this token as #3A4170. Measured against the surface it is
    * always drawn on — the navy `--bg-panel` of the time, #141833 — that is a contrast ratio of
@@ -134,26 +134,26 @@
    * the palette chips and the toolbar buttons, which are interactive and owe
    * the same 3:1.
    *
-   * The steel palette keeps that rule: 3.51:1 on --bg-panel and 3.77:1 on
+   * The violet palette keeps that rule: 3.85:1 on --bg-panel and 4.04:1 on
    * --bg-deep. §10 carries this hex and this reasoning, so the document and
    * the code agree; the note stays here because a colour is easier to change
    * than to re-derive.
    */
-  --wire: #5e737d;
-  --text: #e4eaec;
-  --text-muted: #93a3aa;
+  --wire: #7a6c9c;
+  --text: #ede9f4;
+  --text-muted: #a89ebf;
   /*
    * Gold-plated copper, held well under the phase circle's 85% saturation so
-   * it reads as a material and never as a datum. 8.41:1 on --bg-panel.
+   * it reads as a material and never as a datum. 8.75:1 on --bg-panel.
    */
   --accent: #d6ae6b;
-  /* Text set on an --accent fill: 9.03:1. */
+  /* Text set on an --accent fill: 9.18:1. */
   --accent-ink: var(--bg-deep);
   /*
    * A divider that carries no meaning — the edge of a region, not of a
    * control. Deliberately under 3:1; anything that must be seen uses --wire.
    */
-  --rule: #26333a;
+  --rule: #2e2440;
 
   --radius-control: 0.1875rem;
   --radius-panel: 0.375rem;
@@ -203,8 +203,8 @@
    * --bg-elevated, under the 3:1 WCAG 2.2 SC 1.4.11 asks of a graphic you
    * need in order to understand the content. A histogram bar qualifies
    * twice: its hue carries the phase, and its edge against the panel is what
-   * carries the probability. At 66% the worst hue measures 3.91:1 on
-   * --bg-deep, 3.64:1 on --bg-panel and 3.27:1 on --bg-elevated; the best
+   * carries the probability. At 66% the worst hue measures 3.98:1 on
+   * --bg-deep, 3.79:1 on --bg-panel and 3.51:1 on --bg-elevated; the best
    * (60°) measures 16.08 / 14.60 / 13.04. This is the same correction §10
    * already made for --wire — hold the hue and the saturation, lift the
    * lightness until it measures, write down why — and
@@ -217,7 +217,7 @@
   /*
    * Ink for marks drawn *on top of* a phase colour: the phasor arrow, a
    * value printed inside its own bar. --bg-deep clears 3:1 against every
-   * hue on the circle (minimum 3.91:1, again at 240°), which no light ink
+   * hue on the circle (minimum 3.98:1, again at 240°), which no light ink
    * can claim — --text against the yellow at 60° measures 1.00:1, a phasor
    * that would simply vanish at one quarter of the phase circle.
    */
@@ -228,10 +228,10 @@
   /*
    * The unfilled remainder of a bar. It marks how long a full bar would be,
    * so a 2% probability reads as a small bar rather than as an empty row —
-   * but --bg-elevated on --bg-panel measures 1.11:1, nowhere near the 3:1 a
+   * but --bg-elevated on --bg-panel measures 1.08:1, nowhere near the 3:1 a
    * meaningful boundary owes. That is deliberate: the track is scenery, and
    * the thing that has to be visible is its outline, drawn in --chart-grid
-   * (3.51:1 on the panel). Fill for the hint, hairline for the boundary.
+   * (3.85:1 on the panel). Fill for the hint, hairline for the boundary.
    */
   --chart-track: var(--bg-elevated);
   --chart-grid: var(--wire);
@@ -292,12 +292,12 @@
    *
    * So it is separated on the axes the wheel does not use: pale and light where a
    * datum is vivid and mid-toned, the way a pencil annotation differs from printed
-   * ink. Each of the eight hues at these two values measures at least 7.23:1 on all three
+   * ink. Each of the eight hues at these two values measures at least 7.76:1 on all three
    * surfaces (worst 252.5° on --bg-elevated), which is more than twice what the
    * phase circle is held to — deliberately, because a presence mark is a
    * one-pixel outline rather than a bar tens of pixels wide, and a hairline needs
    * headroom a fill does not. It is also what lets the name label be printed *in*
-   * the colour and stay at AA (8.39:1 at worst, with --collab-ink).
+   * the colour and stay at AA (8.53:1 at worst, with --collab-ink).
    *
    * The eight hues themselves live in `lib/collab-colour.ts`, because which peer
    * gets which is computed from a peer id and only the client knows one; the
@@ -318,7 +318,7 @@
   /*
    * Named so the focus indicator is a token rather than a colour repeated
    * at every `:focus-visible`. It is deliberately the accent, which measures
-   * 8.41:1 on --bg-panel: focus is the one indicator that must never be
+   * 8.75:1 on --bg-panel: focus is the one indicator that must never be
    * subtle.
    */
   --focus-ring: var(--accent);
@@ -1218,7 +1218,7 @@ body {
  * Always drawn, never on hover: a caret with no name is a coloured rectangle, and
  * eight hues cannot distinguish sixteen peers — the name is the encoding and the
  * colour is the reinforcement (§10's ordering). Printed in --collab-ink on the
- * peer's colour, which measures 8.39:1 at worst.
+ * peer's colour, which measures 8.53:1 at worst.
  */
 .presence-mark__name {
   position: absolute;
@@ -2400,7 +2400,7 @@ body {
 
 /*
  * `--bg-deep` behind the needle: §10 measured every hue on the circle at
- * 3.91:1 or better against it, which no lighter backing can claim. An arrow
+ * 3.98:1 or better against it, which no lighter backing can claim. An arrow
  * that disappeared at one quarter of the phase circle would take the primary
  * encoding of phase with it.
  */
@@ -4064,7 +4064,7 @@ td.histogram__delta--loss {
  * The quiet twin of `.page__cta`: the same size and the same 24px-plus target,
  * in the wire colour instead of the accent. Two identical buttons would make
  * the reader choose between them; this one is plainly the second option and
- * still measures 3.51:1 on the page background for its border.
+ * still measures 3.85:1 on the page background for its border.
  */
 .page__cta--quiet {
   border-color: var(--wire);
@@ -7630,7 +7630,7 @@ textarea:disabled {
 select {
   appearance: none;
   padding-right: 2rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2393a3aa' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a89ebf' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
 }
@@ -7795,7 +7795,7 @@ body {
  * The primary action is filled: on a dark instrument an outlined button is
  * the same weight as a text field, and the one thing on a screen that moves
  * the reader forward should not have to be found. --accent-ink on --accent
- * measures 9.03:1.
+ * measures 9.18:1.
  */
 .page__cta {
   background: var(--accent);

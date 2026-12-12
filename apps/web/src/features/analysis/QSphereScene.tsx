@@ -353,10 +353,10 @@ function buildScene(qubits: number, capacity: number): SceneObjects {
   const circle = new BufferGeometry().setFromPoints(unitCircle)
 
   const wireMaterial = new LineBasicMaterial({
-    color: tokenColour('--wire', '#5e737d'),
+    color: tokenColour('--wire', '#7a6c9c'),
   })
   const ringMaterial = new LineBasicMaterial({
-    color: tokenColour('--chart-axis', '#93a3aa'),
+    color: tokenColour('--chart-axis', '#a89ebf'),
     transparent: true,
     opacity: 0.55,
   })
