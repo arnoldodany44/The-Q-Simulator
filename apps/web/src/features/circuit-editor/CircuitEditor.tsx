@@ -441,7 +441,6 @@ export function CircuitEditor({
             {readOnly ? null : (
               <CustomGatePanel store={store} qubit={grid.cursor.qubit} />
             )}
-
           </div>
 
           {/*

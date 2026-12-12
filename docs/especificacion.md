@@ -1449,12 +1449,12 @@ Medido (`token-contrast.test.ts` lo vuelve a derivar): el peor matiz de fase (24
 
 Se **auto-hospedan** con `@fontsource` (M0.7a), no con un `<link>` a Google Fonts: `pnpm dev` tiene que funcionar sin red, y una página desplegada no debe entregarle a un tercero una petición —y una dirección IP— por cada visitante. Cada familia se declara a mano contra un archivo explícito en lugar de importar la hoja del paquete, que haría que Vite emitiera todos los subconjuntos como assets. Costo enviado, woff2:
 
-| Familia                                         |   Peso |
-| ----------------------------------------------- | -----: |
-| IBM Plex Sans (variable, latin)                 | 44.6 K |
+| Familia                                          |   Peso |
+| ------------------------------------------------ | -----: |
+| IBM Plex Sans (variable, latin)                  | 44.6 K |
 | STIX Two Text (variable, latin, redonda+itálica) | 58.1 K |
 | STIX Two Text (variable, griego; solo si se usa) | 15.0 K |
-| IBM Plex Mono (estático 400, latin)             | 14.4 K |
+| IBM Plex Mono (estático 400, latin)              | 14.4 K |
 
 El SVG exportado no usa STIX: un archivo que se abre en otro lado no puede depender de una cara auto-hospedada, así que conserva su pila monoespaciada.
 
